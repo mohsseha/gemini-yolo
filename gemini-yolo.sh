@@ -185,6 +185,7 @@ run_docker() {
     --volume "$HOME/.gemini:/home/$USER_NAME/.gemini:rw" \
     --volume "$HOME/.agents:/home/$USER_NAME/.agents:ro" \
     --volume "$HOME/.cache/uv:/home/$USER_NAME/.cache/uv:rw" \
+    --tmpfs "/home/$USER_NAME/.gemini/policies:exec,mode=1777,uid=$(id -u),gid=$(id -g)" \
     --tmpfs "/home/$USER_NAME/.gemini/tmp:exec,mode=1777,uid=$(id -u),gid=$(id -g)" \
     --tmpfs /tmp:exec,mode=1777 \
     --volume "$(dirname "$PWD"):$(dirname "$PWD"):rw" \
